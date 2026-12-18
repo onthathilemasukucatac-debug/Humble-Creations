@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Creations - Get a Quotation</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;padding:16px;margin:0}
+.top{background:#000;padding:12px 0;display:flex;justify-content:space-between;align-items:center}
+.top b{color:#f5d67b;font-size:13px}
+.top a{color:#fff;font-size:11px;text-decoration:none;margin-left:8px}
+h1{color:#f5d67b;font-size:22px;text-align:center}
+.card{background:#111;border:1px solid #333;border-radius:12px;padding:14px;margin:10px 0;cursor:pointer}
+.card.active{border:2px solid #f5d67b;background:#1a1a1a}
+.badge{background:#f5d67b;color:#000;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px}
+.callout{background:#2a2000;border:1px solid #f5d67b;border-radius:8px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6;text-align:center}
+input,select,textarea{width:100%;padding:12px;background:#1a1a1a;color:#fff;border:1px solid #444;border-radius:6px;margin:5px 0 10px 0;box-sizing:border-box}
+label{color:#f5d67b;font-size:12px}
+.btn{width:100%;padding:14px;background:#f5d67b;color:#000;font-weight:bold;border:none;border-radius:8px;font-size:15px;cursor:pointer}
+.btn2{width:100%;padding:12px;background:#222;color:#fff;border:1px solid #444;border-radius:8px;margin-top:8px}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.plat{padding:10px;border:1px solid #444;border-radius:8px;text-align:center;font-size:12px;background:#111;cursor:pointer}
+.plat.active{border:2px solid #f5d67b;background:#1a1a1a}
+.hidden{display:none}
+.footer{text-align:center;color:#888;font-size:11px;margin-top:20px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="top"><b>◇ HUMBLE CREATIONS</b><div><a href="index.html">Home</a><a href="index.html#work">Services</a><a href="about.html">About</a><a href="gallery.html">Gallery</a></div></div>
+<div id="page1">
+<h1>Get a Quotation</h1>
+<p style="text-align:center;color:#ccc;font-size:13px;">Step 1 of 2 — Choose your service</p>
+<div class="card" onclick="selectService('Built-in Wardrobes',this)"><b>🪑 Built-in Wardrobes</b><br><span style="color:#ccc;font-size:12px;">Sliding doors, hinged, custom sizes</span><br><br><span class="badge">✦ Custom Quote</span></div>
+<div class="card" onclick="selectService('Kitchens',this)"><b>🍳 Kitchens</b><br><span style="color:#ccc;font-size:12px;">Built-in kitchens, cupboards, islands</span><br><br><span class="badge">✦ Custom Quote</span></div>
+<div class="card" onclick="selectService('TV Units',this)"><b>📺 TV Units</b><br><span style="color:#ccc;font-size:12px;">Wall-mounted, floating, stands</span><br><br><span class="badge">✦ Custom Quote</span></div>
+<div class="card" onclick="selectService('Shop Fittings',this)"><b>🏪 Shop Fittings</b><br><span style="color:#ccc;font-size:12px;">Shelves, counters, displays for shops</span><br><br><span class="badge">✦ Custom Quote</span></div>
+<div class="card" onclick="selectService('Office Furniture',this)"><b>💼 Office Furniture</b><br><span style="color:#ccc;font-size:12px;">Desks, boardroom, reception</span><br><br><span class="badge">✦ Custom Quote</span></div>
+<div class="card" onclick="selectService('Custom Furniture',this)"><b>✨ Custom Furniture</b><br><span style="color:#ccc;font-size:12px;">Tell us what you dream of — we build it</span><br><br><span class="badge">✦ Custom Quote</span></div>
+<button class="btn" onclick="goPage2()">Continue →</button>
+<div class="footer"><b style="color:#f5d67b;">Humble Creations — Mosima Muntu Masuku</b><br>📞 Call: 068 586 9496 | 💬 WhatsApp: 068 124 8158<br>📧 Masukmosima@gmail.com<br>📸 Instagram: @shimie_mm.masuku | 🎵 TikTok: @shimaroe4 | 👍 Facebook: Mosima Muntu Masuku</div>
+</div>
+<div id="page2" class="hidden">
+<h1>Your Details</h1>
+<p style="text-align:center;color:#ccc;font-size:13px;">Step 2 of 2 — <span id="chosenText"></span></p>
+<p style="text-align:center;font-size:12px;color:#f5d67b;cursor:pointer" onclick="goPage1()">← Change choice</p>
+<div class="callout">
+<b style="color:#f5d67b;font-size:13px;">⚠️ QUOTATION CALL-OUT: R200 - R800</b><br>
+<span>To receive your quotation, a call-out fee of <b>R200 - R800</b> is payable.</span><br>
+<span style="color:#ccc;">Amount depends on your <b>area</b> — local from R200, further up to R800.</span><br>
+<span style="color:#ccc;">This covers measurements for a good and accurate quotation.</span><br>
+<span style="color:#ccc;">Final price is not fixed — depends on <b>place, product needed, destination</b>.</span><br>
+<span style="color:#ccc;">Shops & Offices: fee also depends on measurements.</span>
+</div>
+<label>Your Name *</label><input id="qName" placeholder="e.g. Thabo">
+<label>Phone / WhatsApp *</label><input id="qPhone" placeholder="e.g. 071 123 4567">
+<label>Area *</label><input id="qArea" placeholder="e.g. Soweto, Pretoria">
+<label>Do you need delivery of the equipment?</label>
+<select id="qDelivery"><option>No, I will collect the equipment myself</option><option>Yes, please deliver the equipment to my address</option><option>Yes, deliver the equipment + installation</option></select>
+<label>Tell us more about what you need (optional)</label>
+<textarea id="qMsg" placeholder="e.g. 3-door wardrobe, dark wood, for main bedroom..."></textarea>
+<label>How do you want to send your quotation?</label>
+<div class="platforms">
+<div class="plat active" onclick="selectPlat('whatsapp',this)">💬<br>WhatsApp<br><small>Fastest reply</small></div>
+<div class="plat" onclick="selectPlat('email',this)">📧<br>Email<br><small>Detailed quote</small></div>
+<div class="plat" onclick="selectPlat('instagram',this)">📸<br>Instagram<br><small>@shimie_mm.masuku</small></div>
+<div class="plat" onclick="selectPlat('facebook',this)">👍<br>Facebook<br><small>Mosima Muntu Masuku</small></div>
+<div class="plat" onclick="selectPlat('tiktok',this)">🎵<br>TikTok<br><small>@shimaroe4</small></div>
+<div class="plat" onclick="selectPlat('phone',this)">📞<br>Phone Call<br><small>068 586 9496</small></div>
+</div>
+<button class="btn" onclick="sendQuote()">Send My Quotation →</button>
+<button class="btn2" onclick="goPage1()">← Back</button>
+<div class="footer"><b style="color:#f5d67b;">Humble Creations — Mosima Muntu Masuku</b><br>📞 068 586 9496 | 💬 068 124 8158 | 📧 Masukmosima@gmail.com<br>📸 @shimie_mm.masuku | 🎵 @shimaroe4 | 👍 Mosima Muntu Masuku</div>
+</div>
+<script>
+let chosen=''; let platform='whatsapp';
+function selectService(name,el){ chosen=name; document.querySelectorAll('.card').forEach(c=>c.classList.remove('active')); el.classList.add('active'); }
+function selectPlat(p,el){ platform=p; document.querySelectorAll('.plat').forEach(c=>c.classList.remove('active')); el.classList.add('active'); }
+function goPage2(){ if(!chosen){alert('Please choose a service first');return;} document.getElementById('chosenText').innerText='You chose: '+chosen; document.getElementById('page1').classList.add('hidden'); document.getElementById('page2').classList.remove('hidden'); window.scrollTo(0,0); }
+function goPage1(){ document.getElementById('page2').classList.add('hidden'); document.getElementById('page1').classList.remove('hidden'); }
+function sendQuote(){
+  let name=document.getElementById('qName').value; let phone=document.getElementById('qPhone').value; let area=document.getElementById('qArea').value;
+  if(!name||!phone||!area){alert('Please fill Name, Phone and Area');return;}
+  let msg=`Hi Humble Creations!%0A%0AName: ${name}%0APhone: ${phone}%0AService: ${chosen}%0AArea: ${area}%0AEquipment Delivery: ${document.getElementById('qDelivery').value}%0AMessage: ${document.getElementById('qMsg').value}%0A%0A[Call-out: R200 - R800 depending on area]`;
+  let WA_NUMBER='27681248158'; let EMAIL='Masukmosima@gmail.com'; let INSTA='shimie_mm.masuku'; let FB='Mosima Muntu Masuku'; let TIKTOK='shimaroe4';
+  if(platform=='whatsapp') window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`);
+  if(platform=='email') window.open(`mailto:${EMAIL}?subject=Quotation Request - ${chosen}&body=${msg}`);
+  if(platform=='instagram') window.open(`https://instagram.com/${INSTA}`);
+  if(platform=='facebook') window.open(`https://facebook.com/MosimaMuntuMasuku`);
+  if(platform=='tiktok') window.open(`https://tiktok.com/@${TIKTOK}`);
+  if(platform=='phone') window.open(`tel:0685869496`);
+}
+</script>
+</body>
+</html>
